@@ -1,0 +1,593 @@
+Exam: GH-600
+Certification: GitHub Certified: Agentic AI Developer
+Goal: Demonstrate deep expertise in deploying, operating, integrating, and governing AI agents in production SDLC workflows, ensuring reliability, safety, and speed with GitHub as the control plane.
+Title: Developing in Agentic AI Systems
+Certification Overview: https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-developer/?practice-assessment-type=certification
+Study Guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600
+Practice Assessment:
+Courseware: 
+- https://learn.microsoft.com/en-us/training/courses/gh-600t00
+- https://learn.microsoft.com/en-us/training/modules/foundations-agentic-ai/
+- https://learn.microsoft.com/en-us/training/modules/design-agent-architecture-integration/
+- https://learn.microsoft.com/en-us/training/modules/agent-tooling-mcp-execution-environments/
+
+Assessed:
+Domain 1: Prepare agent architecture and SDLC processes (15–20%)
+Domain 2: Implement Tool Use and Environment Interaction (20–25%)
+Domain 3: Manage Memory, State, and Execution (10–15%)
+Domain 4: Perform Evaluation, Error Analysis, and Tuning (15–20%)
+Domain 5: Orchestrate Multi-Agent Coordination (15–20%)
+Domain 6: Implement Guardrails and Accountability (10–15%)
+
+Additional Resources:
+- https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications
+
++++
+
+Agentic AI Development and SDLC Key Information:
+- Agent workflows follow a plan → act → evaluate loop, where each cycle uses system feedback to refine the next step until the outcome meets required standards. In the planning phase, the agent interprets the goal and determines what steps are needed to complete it. In the action phase, the agent executes the plan in the repository. In the evaluation phase, the agent and the humans supervising it use signals from the development system to assess results.
+
+- GitHub acts as both the system of record and the control plane, using familiar tools like pull requests, reviews, status checks, CODEOWNERS, rulesets, and environments to keep agent activity safe and controlled.
+
+- An assistant responds to a prompt, generates output, and returns control to the user. An agent goes further: it can interpret a goal, decide on intermediate steps, use tools, and take action inside a workflow.
+
+- In GitHub, common evaluation signals include: Workflow runs and status checks (build/test/lint), Code review feedback (requested changes, approvals), and Security signals (code scanning results, secret scanning alerts, dependency alerts).
+
+- For security-oriented work, evaluation often includes: Code scanning (including SARIF upload workflows), Secret scanning alerts, and Push protection to prevent supported secrets from being committed.
+
+- A high-quality agent system makes every phase visible. The plan is inspectable. Action is bounded to repository workflows. Evaluation uses objective signals.
+
+- Agentic systems need an environment that does more than store code. They need an environment that can capture intent, record actions, enforce validation, and apply policy. GitHub is an environment. 
+
+- GitHub is the system of record because it stores the artifacts through which development work is proposed and evaluated: Repositories and branches, Commits and pull requests, Issues and discussions (context and intent), Workflow runs and artifacts (evidence), Review history (decisions). In an agentic workflow, these artifacts do double duty: they support development and make agent behavior inspectable after the fact.
+
+- GitHub is the control plane because (when configured by policy) it provides enforcement points that shape what agent contributions can and can't do.
+
+- For agentic systems, "what the agent can do" often reduces to "what the workflow token and tool credentials can do." Controls and permissions must be designed accordingly.
+
+- Agentic systems change who performs work, but not who owns outcomes.
+
+- Workflow execution is gated by humans. Environments gate secrets and deployments. CODEOWNERS routes reviews for high-risk paths.
+
+- Agentic systems may execute work, but humans remain accountable for outcomes and for the controls that govern execution.
+
+- The accountable parties are still the people and teams who: 
+Defined the task
+Set permissions
+Choose and configured controls
+Approved the resulting change
+
+- Early-stage agent systems commonly fail in predictable ways: 
+Planless execution: The agent begins changing code without a clear, inspectable approach.
+Over-permissioned agents: The agent (or its workflow token/tooling credentials) has broader access than necessary.
+Hidden reasoning: The workflow exposes only outputs (the diff) without intermediate artifacts (plan, assumptions, decision points, execution context).
+Blind trust in automation: Passing CI matters, but checks only validate what they're designed to detect. A passing build does not automatically mean the change is complete, appropriate, or low risk.
+
+- A reliable way to evaluate agent output is to stop treating it as categorically different from normal development work. Instead, treat it as a contribution.
+
+- A well-supervised agent contribution is:
+Understandable (clear goal and plan)
+Bounded (scoped changeset, least privilege)
+Reviewable (right owners involved, evidence present)
+Policy-compliant (rulesets/branch rules/environments respected)
+Reconstructable (audit trail supports post-hoc analysis)
+
+- When you review an agent PR, check:
+Intent: Is there a clear goal and a visible plan?
+Scope: Are the files changed aligned with the plan?
+Evidence: Do required checks pass? Are logs/artifacts available if needed?
+Ownership: Did the CODEOWNERS review sensitive areas (when configured)?
+Policy: Does it comply with rulesets/branch rules/environments (when configured)?
+Fallback: Is rollback or escalation clear for high-risk changes?
+
+- In GitHub, a pull request is the natural unit of contribution. Whether the author is a human developer or an agent, the pull request should answer the same questions:
+Does the change solve the intended problem?
+Is the scope appropriate and explained?
+Do required checks and validations pass?
+Are the right owners reviewing the affected areas?
+Does the change align with standards, architecture, and policy?
+
+This model avoids two opposite errors:
+Excessive suspicion: rejecting work because "AI wrote it."
+Excessive trust: accepting work because automation produced it.
+
+- In GitHub, the contributor model says: evaluate the work by the standards of the workflow, not by the novelty of the author.
+
++++ 
+
+Agentic AI System Design and Architecture Key Information:
+
+- A well-designed agentic system architecture ensures that every agent action leaves a visible record, is validated by objective signals, and is accepted only when it meets policy requirements.
+
+- Plan (artifact) A structured description of intended changes, typically included in a pull request description. It outlines the goal, scope, steps, risks, and validation criteria for the work.
+
+- Planning (agent capability) The process by which an agent generates or refines a plan based on a task, issue, or user input. This can occur in different entry points, such as a GitHub issue or the Agents interface.
+
+- Agent systems should not operate across the entire SDLC without restriction. A more reliable approach is to map the agent to specific lifecycle stages where GitHub can enforce boundaries. 
+
+- The agentic SDLC can be simplified into planning, implementation, validation, and deployment.
+
+- Define architectural boundaries for agent behavior to reduce risk and improve auditability.  A common design boundary is: agents propose; humans and policy accept. The agent can prepare work and submit it through a pull request, but repository policy and human reviewers decide whether that work is merged or deployed.
+
+- Task structure makes outcomes predictable
+Each agent task should be defined in terms of:
+Inputs: what the agent needs (issue context, constraints, boundaries).
+Outputs: what the agent produces (plan + PR + evidence).
+Success criteria: how results are evaluated (checks, scans, review outcomes).
+When tasks are under-specified, agents can produce changes that look plausible but don't actually solve the underlying problem.
+
+- If success criteria are vague or missing, an agent may "complete the task" in a way that looks correct but fails the underlying goal. For example, the agent might update a dependency but leave the vulnerable version reachable through a transitive dependency or make broad changes that are difficult to validate.
+
+- Example task contract: vulnerability remediation
+
+Inputs
+
+A security alert or issue link describing the vulnerability.
+Repository scope: changes allowed under src/ and dependency files, but not infra/ unless explicitly requested.
+Constraints: no workflow changes without platform review; no secrets introduced; no direct-to-main pushes.
+
+Outputs
+
+A pull request containing:
+a structured plan (in PR description or Github/pull_request_template.md)
+a bounded changeset (commits on an agent branch)
+And evidence links to workflow run
+
+Success criteria
+
+Required checks pass (build/test/lint).
+Security signal is resolved (for example, the vulnerable version is replaced).
+Scope matches intent (no unexpected files changed).
+A rollback or escalation path is recorded for higher-risk changes.
+
+- Separate planning, reasoning, and execution. Reliable agent systems separate:
+
+Planning: what will be done and why.
+Execution: the concrete changes made to the repository.
+Validation: evidence that the outcome meets success criteria.
+
+When planning and execution are mixed together, reviewers see only the final diff. They lose the ability to validate intent early, detect misunderstandings quickly, and control scope before impact.
+
+GitHub naturally supports this separation:
+
+Planning appears in a PR description, an issue comment, or a Github/pull_request_template.md artifact.
+Execution appears as commits on a branch.
+Validation appears as checks, scans, artifacts, and review outcomes.
+
+Plan-first pull request.
+Plan + execution in the same pull request.
+
+- Pull requests are architectural control points
+Pull requests are the primary control mechanism for agent execution in GitHub. Instead of allowing direct changes to protected branches, well-designed architectures route agent changes through pull requests and enforce merge requirements through policy.
+
+- A common safe workflow looks like this:
+Agent creates branch
+    ↓
+Agent opens pull request (includes plan)
+    ↓
+Required reviews validate approach
+    ↓
+GitHub Actions run required checks
+    ↓
+All checks pass + approvals complete
+    ↓
+Pull request can be merged
+
+- Implementation: PR template that requires a structured plan
+
+<!-- File: .github/pull_request_template.md -->
+
+## Plan (required)
+- **Goal:**
+- **Scope (paths/files):**
+- **Steps:**
+  1.
+  2.
+  3.
+- **Success criteria (verifiable):**
+  - [ ] Required checks pass
+  - [ ] Security signals reviewed (as applicable)
+- **Risks + mitigations:**
+- **Rollback / escalation plan:**
+
+## Evidence
+- Workflow run(s):
+- Scan results (if applicable):
+
+## Review checklist
+- [ ] Plan reviewed and approved
+- [ ] Required reviews satisfied
+- [ ] Required checks satisfied
+
+- Enforcing plan validation with required checks status checks
+In addition to templates, you can enforce plan gating as a required status check. This turns a process expectation ("include a plan") into a system guarantee.
+
+# File: .github/workflows/plan-gate.yml
+name: Plan Gate
+
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  require-plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require plan artifact
+        run: |
+          if [ ! -f "Github/pull_request_template.md" ]; then
+            echo "Github/pull_request_template.md is required for this pull request."
+            exit 1
+          fi
+          echo "Github/pull_request_template.md found."
+
+- Using CODEOWNERS to ensure safety
+CODEOWNERS ensures that changes to sensitive areas go to the right reviewers automatically.
+
+# File: CODEOWNERS
+
+/security/ @security-team
+/.github/workflows/ @platform-team
+/infra/ @platform-team
+* @core-team
+
+- Be wary of execution without validation
+If an agent can bypass required checks or merge without reviews, the architecture loses its primary safety mechanisms. This is less a model problem and more a workflow design failure.
+
+- Pull requests aren't just collaboration tools-they are enforcement mechanisms.
+
+- Autonomy must be designed, not assumed
+Different tasks carry different risks. A good agent architecture uses policy to express different autonomy levels rather than applying the same rules everywhere.
+
+- Implementation: environment approvals for high-risk execution
+Environments provide a strong control point for risky actions such as deployments and access to protected secrets. If an environment is configured with required reviewers, a job targeting that environment will pause until approval is granted.
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - run: echo "Deploying to production..."
+
+
+- Outputs are workflow contracts (step outputs vs job outputs vs env)
+When a workflow generates information that downstream steps or jobs must consume, treat that data as an explicit output rather than "just logs."
+
+Teach and apply these principles:
+
+Step outputs pass values between steps in the same job.
+Job outputs pass values across jobs (through job dependencies).
+Environment variables configure runtime behavior but shouldn't replace outputs for structured data flow.
+
+- Contexts: GitHub vs vars vs env
+Use the right context for the right purpose:
+
+github.* → event metadata and runtime decisions ("what triggered this run?")
+vars.* → centrally managed configuration values designed to be reused
+env.* → job-level environment variables and runtime configuration
+
+- Defensive gating for pull request-only behavior
+Even if a workflow is intended to run only for pull requests, it may still be triggered by other events (for example, push, workflow_dispatch, or schedule). Without additional safeguards, PR-specific steps-such as commenting on a pull request or evaluating changes-can fail or behave unexpectedly.
+
+You can prevent this by adding a job-level condition that ensures the workflow only runs when it's associated with a pull request.
+
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # allows manual runs, but still gated below
+
+jobs:
+  validate-pr:
+    # Defensive gating: only run if this is actually a PR context
+    if: github.event_name == 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run tests
+        run: npm test
+
+      - name: Comment on PR
+        run: echo "Validation complete"
+
+- Workflow reliability improves when plans and signals are treated as structured outputs and guarded by event-aware logic.
+
+- How hooks enforce guardrails and audit logging. In GitHub Copilot agents, hooks are defined as configuration files stored in the repository (for example, under .github/hooks/). Each hook specifies when it runs and what action it performs.
+
+Hooks execute custom commands at specific points during agent execution. This allows teams to enforce policies, validate actions, and capture audit data automatically.
+
+{
+  "name": "block-high-risk-command",
+  "trigger": "pre-tool-use",
+  "run": "if [[ \"$TOOL\" == \"delete\" ]]; then echo 'Blocked unsafe command'; exit 1; fi"
+}
+
+Common hook patterns:
+
+Pre-action hooks Validate or block unsafe actions before execution
+Post-action hooks Log tool usage, outputs, or decisions for auditing
+Error hooks Capture failures and trigger escalation or alerting
+
+What hooks enable:
+
+Enforcing security policies (for example, blocking unsafe commands)
+Adding audit logs for compliance and debugging
+Integrating with external systems (alerts, monitoring, approvals)
+Hooks provide enforceable control points that operate independently of the model's reasoning. Instead of relying on instructions, they ensure that certain rules are always applied during execution.
+
++++
+
+Agentic AI Development Tooling and Execution Encironments Key Information
+
+- Modern software agents don't operate in isolation. They rely on tools, APIs, and controlled execution environments to perform meaningful work. In the GitHub ecosystem, this includes integrations with workflows, repositories, APIs, and external systems, all governed by permissions and execution boundaries.
+
+- All API requests must be authenticated using tokens such as personal access tokens, GitHub App tokens, or the GITHUB_TOKEN provided in workflows.
+
+- When an agent makes changes, it follows the same workflow as a developer. A typical sequence looks like this:
+
+Select a base branch
+Create a new working branch
+Modify or create files
+Commit changes
+Open a pull request
+
+- Agents don't execute tasks directly on your machine. Instead, GitHub provides execution environments through workflows powered by GitHub Actions.
+
+A workflow is a YAML-defined process that runs jobs in response to events.
+
+Agents rely on these workflows to:
+
+Run tests
+Validate changes
+Execute automation tasks
+Deploy applications
+Copilot in the cloud operates in a GitHub Actions-powered environment, which means workflows form the foundation of agent execution.
+
+
+- Traditional GitHub Actions workflows are usually deterministic and YAML-defined: you explicitly specify each step, trigger, and condition. GitHub Agentic Workflows add a different model for repository automation. They let you describe the desired outcome in Markdown, define guardrails in frontmatter, and execute that intent using a coding agent in GitHub Actions. They're best suited to open-ended but bounded repository tasks such as triage, reporting, documentation maintenance, CI failure analysis, and code improvement. They don't replace CI/CD pipelines; they extend them with what GitHub describes as "Continuous AI."
+
+- A GitHub Agentic Workflow has two main parts:
+
+Frontmatter for configuration such as triggers, permissions, tools, and safe outputs
+Markdown instructions that describe the job in natural language
+The Markdown expresses intent, while the frontmatter defines the boundaries. The workflow is then compiled into a lock file that GitHub Actions executes.
+
+--- 
+on:
+  schedule: daily
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+safe-outputs:
+  create-issue:
+    title-prefix: "[repo-status] "
+    labels:
+      - report
+
+tools:
+  github:
+--- 
+
+Daily Repository Status Report
+Create a daily report for maintainers.
+Include:
+Recent activity (issues, PRs, commits)
+Key highlights and risks
+Recommended next steps
+Keep the report concise and link to relevant issues and pull requests.
+
+- Unlike traditional GitHub Actions workflows, which explicitly define each step, agentic workflows focus on describing outcomes. The agent determines how to achieve the goal within the constraints defined in the frontmatter.
+
+- Agent sessions are observable and interactive.
+
+During a session, you can:
+
+Monitor progress through a session log
+See what actions the agent is taking
+Provide feedback or adjust the task
+Review the final pull request
+The agent adapts based on feedback and continues working until the task is complete.
+
+- In GitHub environments, MCP is not just about connecting to tools. It is also about controlling how those tools are introduced, configured, and governed. An MCP server is the component that exposes tools to an AI client. MCP servers can be configured locally or remotely. GitHub Enterprise Server supports local MCP server configuration, while GitHub Enterprise Cloud with data residency supports both local and remote options.
+
+- A local MCP server runs on your machine. This is useful when you want tighter control over configuration, access to local resources, or a custom setup.
+
+- A remote MCP server is hosted elsewhere and accessed over the network. This reduces setup work and makes it easier to use the same server across environments.
+
+- MCP servers are added directly through the Copilot Chat interface and become tools the agent can use.
+
+- An MCP registry is a catalog of MCP servers. Registries reduce friction because they remove much of the manual work involved in adding servers.
+
+- To use a custom MCP registry in GitHub, an organization or enterprise must create or host a registry that GitHub Copilot can access. The registry must:
+Follow the MCP registry v0.1 specification
+Expose the required HTTPS endpoints:
+GET /v0.1/servers
+GET /v0.1/servers/{serverName}/versions/latest
+GET /v0.1/servers/{serverName}/versions/{version}
+Include required CORS headers so Copilot can access it:
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, OPTIONS
+Access-Control-Allow-Headers: Authorization, Content-Type
+
+(Alternative) Use Azure API Center
+Azure API Center can act as a managed MCP registry
+Enable anonymous access so Copilot can fetch the registry
+Copy the API Center endpoint URL for later use
+
+- GitHub supports MCP allowlist enforcement at the organization and enterprise level, tied to the Copilot seat that governs the user.
+
+- Execution context defines the boundaries within which an agent operates. This includes the repository it can access, the branch it works on, the workflow that runs its tasks, and the permissions it's granted.
+
+- Inside a custom agent file (for example, .github/agents/security-reviewer.agent.md), scope is defined using fields such as:
+
+applyTo → limits which files or directories the agent focuses on
+tools → defines what actions the agent can perform
+
+applyTo:
+    - '**/*.js'
+    - 'src/auth/**' 
+tools:
+    - read_file
+    - search_files
+
+- To run agent-driven tasks as part of CI, you invoke them inside a workflow. In this setup, the workflow becomes the execution boundary, and the agent runs within the runner using defined steps and permissions. 
+
+Create or open a workflow file in your repository .github/workflows/agent-task.yml
+Define when the workflow should run
+Set workflow permissions
+Define a job and runner
+
+jobs: 
+	agent-task: 
+		runs-on: ubuntu-latest
+
+Check out the repository
+Set up Node.js
+Provide authentication
+Run the agent task
+
+run: | npx @github/copilot-cli 
+-p "Summarize recent changes in this repository" 
+--no-ask-user (Optional)
+
+Use a custom agent
+
+run: | npx @github/copilot-cli 
+--agent security-reviewer 
+-p "Review this code for vulnerabilities" 
+--no-ask-user
+
+- Copilot in the cloud only has access to the repository where it's working. It can't access other repositories.
+
+- Agent work runs within workflows powered by GitHub Actions.
+
+Error handling
+
+```
+- run: | 
+        npx @github/copilot-cli -p "Run task" 
+continue-on-error: false
+```
+
+Retries
+
+```
+- name: Run agent task with retry 
+run: | 
+        for i in 1 2 3; 
+            do npx @github/copilot-cli -p "Run task" && break 
+            sleep 5 
+        done
+```
+
+Escalation
+
+- When an agent can't complete a task or encounters uncertainty, escalation ensures a human can step in.
+
+This can be implemented by:
+
+Requiring pull request review
+Assigning reviewers automatically
+Using workflow steps to notify maintainers
+Escalation ensures that critical decisions are always handled by humans.
+
+Traceability and accountability
+All agent actions should be traceable and auditable.
+
+GitHub provides this through:
+
+Workflow logs
+Commit history
+Pull request discussions
+To improve traceability:
+
+Use clear commit messages
+Keep changes scoped to a branch
+Review all actions through pull requests
+This ensures that every agent action can be inspected, understood, and attributed.
+
+These safeguards we discussed ensuring that agent execution is:
+
+Resilient: can handle failures and retries
+Controlled: prevents unsafe changes
+Auditable: all actions are visible and traceable
+Human-governed: escalation ensures oversight
+Environment protections
+If agent-generated changes are used in deployments, environments provide extra safeguards.
+
+Environments can:
+
+Require approvals before jobs continue
+Restrict access to secrets
+Control deployment targets
+This ensures that sensitive operations aren't executed automatically.
+
+Session visibility
+Agent execution is visible while it runs.
+
+You can:
+
+Monitor progress through logs
+Inspect the agent’s actions
+Provide follow-up prompts to adjust behavior
+This visibility allows you to stay in control throughout the process.
+
+Trigger behavior and workflow limits
+Workflows triggered using the GITHUB_TOKEN have restrictions.
+
+Most actions performed with this token don't trigger extra workflow runs, which helps prevent unintended loops or repeated execution.
+
+Other authentication methods, such as GitHub App tokens or personal access tokens (PATs), can trigger extra workflow runs depending on configuration. While this enables more flexible automation patterns, it also requires careful design to avoid recursive executions or unintended automation loops.
+
+Enabling agent actions safely
+Agents can perform actions such as:
+
+Creating branches
+Updating code
+Preparing changes for review
+Triggering workflows through repository events
+These actions are controlled through:
+
+Branch-based isolation
+Workflow validation
+Pull request review
+Workflow permissions
+By combining these controls, agent actions can be enabled without allowing unrestricted access to the repository or execution environment.
+
++++
+
+Dig deeper resources:
+- https://docs.github.com/en/copilot/how-tos/agents/copilot-coding-agent/reviewing-a-pull-request-created-by-copilot
+- https://docs.github.com/es/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository
+- https://docs.github.com/github/administering-a-repository/about-branch-restrictions
+- https://docs.github.com/github/creating-cloning-and-archiving-repositories/about-code-owners
+- https://docs.github.com/en/actions/configuring-and-managing-workflows/authenticating-with-the-github_token
+- https://docs.github.com/en/code-security/how-tos/scan-code-for-vulnerabilities/integrate-with-existing-tools/uploading-a-sarif-file-to-github
+- https://docs.github.com/code-security/secret-scanning/protecting-pushes-with-secret-scanning
+- https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/audit-log-for-an-enterprise
+- https://docs.github.com/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository
+- https://docs.github.com/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets
+- https://docs.github.com/en/enterprise-server@3.16/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks
+- https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions
+- https://docs.github.com/en/actions/reference/environments
+- https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+- https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-hooks
+- https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/track-copilot-sessions
+- https://github.blog/ai-and-ml/automate-repository-tasks-with-github-agentic-workflows/
+- https://github.github.com/gh-aw/
+- https://docs.github.com/actions/using-workflows/workflow-syntax-for-github-actions
+- https://docs.github.com/actions/using-workflows/events-that-trigger-workflows
+- https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server
+- https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-registry
+- https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access

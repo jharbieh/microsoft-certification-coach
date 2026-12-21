@@ -1,0 +1,152 @@
+Exam: SC-900
+Certification: Microsoft Certified: Security, Compliance, and Identity Fundamentals
+Goal: Demonstrate foundational knowledge on security, compliance, and identity concepts and related cloud-based Microsoft solutions.
+Title: Microsoft Security, Compliance, and Identity Fundamentals
+Certification Overview: https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/
+Study Guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-900
+Practice Assessment: https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-03a2dfb6333b73a032f6d4726b92b754c1705cd7df6ed39edb5020b7019ec582
+
+Assessed:
+- Describe the concepts of security, compliance, and identity
+- Describe the capabilities of Microsoft Entra
+- Describe the capabilities of Microsoft security solutions
+- Describe the capabilities of Microsoft compliance solutions
+
+Azure Web Application Firewall material:
+- https://learn.microsoft.com/en-us/training/modules/describe-basic-security-capabilities-azure/4-describe-web-application-firewall
+
+Azure Sentinel material:
+- https://learn.microsoft.com/en-us/training/modules/describe-security-capabilities-of-azure-sentinel/2-define-concepts-of-siem-soar
+- https://learn.microsoft.com/en-us/training/modules/describe-security-capabilities-of-azure-sentinel/3-describe-sentinel-provide-integrated-threat-management
+
+Network Security Groups material:
+- https://learn.microsoft.com/en-us/training/modules/describe-basic-security-capabilities-azure/6-describe-azure-network-security-groups
+- https://learn.microsoft.com/en-us/training/modules/describe-basic-security-capabilities-azure/5-describe-network-segmentation
+
+Azure Firewall material:
+- https://learn.microsoft.com/en-us/training/modules/introduction-azure-firewall/
+
+Azure DDoS material:
+- https://learn.microsoft.com/en-us/azure/networking/design-guide/ddos?pivots=lift-shift
+
+Bastion material:
+- https://learn.microsoft.com/en-us/training/modules/describe-basic-security-capabilities-azure/7-describe-azure-bastion-just-in-time-access
+
+Defender for Cloud material:
+- https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-cloud-introduction
+- https://learn.microsoft.com/en-us/azure/defender-for-cloud/ai-threat-protection
+- https://learn.microsoft.com/en-us/azure/defender-for-cloud/security-policy-concept
+- https://learn.microsoft.com/en-us/training/modules/describe-threat-protection-with-microsoft-365-defender/5-describe-microsoft-cloud-app-security
+- https://learn.microsoft.com/en-us/defender-for-identity/entity-tags
+
+Defender for Office 365:
+- https://learn.microsoft.com/en-us/training/modules/describe-threat-protection-with-microsoft-365-defender/3-describe-defender-office
+- https://learn.microsoft.com/en-us/defender-office-365/attack-simulation-training-get-started
+- https://attack.mitre.org/techniques/enterprise/
+
+Defender for Endpoint material:
+- https://learn.microsoft.com/en-us/training/modules/describe-threat-protection-with-microsoft-365-defender/4-describe-defender-endpoint
+- https://learn.microsoft.com/en-us/training/modules/describe-security-management-capabilities-of-azure/3-baselines-for-azure
+
+Zero Trust material:
+- https://learn.microsoft.com/en-us/training/modules/describe-security-concepts-methodologies/4-describe-zero-trust-model
+
+Entra ID material:
+- https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra
+- https://learn.microsoft.com/en-us/training/modules/describe-security-concepts-methodologies/5-describe-encryption-hashing
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/4-describe-role-identity-provider
+- https://learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/2-describe-azure-active-directory
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-protection-governance-capabilities/1-introduction
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-protection-governance-capabilities/3-describe-what-entitlement-management-access-reviews
+- https://learn.microsoft.com/en-us/training/modules/explore-authentication-capabilities/5-describe-password-protection-management
+- https://learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/3-describe-identity-types
+- https://learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/4-describe-concept-of-hybrid-identity
+- https://learn.microsoft.com/en-us/training/modules/explore-basic-services-identity-types/5-describe-external-identities
+- https://learn.microsoft.com/en-us/training/modules/explore-access-management-capabilities/2-describe-conditional-access-azure-ad
+- https://learn.microsoft.com/en-us/entra/id-governance/identity-governance-overview
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-protection-governance-capabilities/5-describe-azure
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/6-describe-concept-federation
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-principles-concepts/5-describe-concept-of-directory-services-active-directory
+- https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-passkeys-fido2
+- https://learn.microsoft.com/en-us/training/modules/explore-authentication-capabilities/2-describe-authentication-methods
+- https://learn.microsoft.com/en-us/training/modules/describe-identity-protection-governance-capabilities/2-describe-identity-governance
+- https://learn.microsoft.com/en-us/training/modules/explore-authentication-capabilities/4-describe-self-service-password-reset
+- https://learn.microsoft.com/en-us/training/modules/explore-authentication-capabilities/3-describe-multi-factor-authentication
+- https://learn.microsoft.com/en-us/training/modules/explore-access-management-capabilities/2-describe-conditional-access-azure-ad
+- https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+
+Purview material:
+- https://learn.microsoft.com/en-us/training/modules/describe-purview-data-solutions/
+- https://learn.microsoft.com/en-us/training/paths/describe-capabilities-of-microsoft-compliance-solutions/
+- https://learn.microsoft.com/en-us/training/modules/describe-compliance-management-capabilities-microsoft/2-describe-service-trust-portal
+- https://learn.microsoft.com/en-us/training/modules/describe-compliance-management-capabilities-microsoft/3-describe-microsofts-privacy-principles
+- https://learn.microsoft.com/en-us/training/modules/describe-purview-risk-compliance-governance/
+- https://learn.microsoft.com/en-us/training/paths/purview-implement-insider-risk-management/
+- https://learn.microsoft.com/en-us/training/modules/purview-explore-insider-risk-management/insider-risk-management-features
+- https://learn.microsoft.com/en-us/purview/data-gov-classic-lineage-user-guide
+- https://learn.microsoft.com/en-us/purview/retention
+
+Practice Exam Assessment Notes:
+- Zero Trust [3 principals: verify explicitly, assume breach, use least privileged access]
+- Pillars [7 foundational pillars: identities, devices, applications, data, infrastructure, networks, visibility + automation + aorchestration]
+- Microsoft Entra
+-- PIM
+-- RBAC
+-- Access reviews
+-- ID Protection 
+-- Password Protection [encryption, hashing, salting]
+-- ID Governance [identity lifecycle, access package, entitlement management, access reviews]
+-- Identity Risk Assessment [user risk, sign-in risk]
+-- Conditional Access [automate responses to detect user and sign-in risk]
+-- Managed Identity
+-- Dynamic Groups
+
+- Azure Networking 
+-- Security Groups [NSG, ASG]
+-- Network Segmentation
+
+- Azure DDoS
+- Azure Bastion
+- Azure Sentinel
+-- SIEM
+-- SOAR
+-- Analytics Rules
+-- Hunting
+
+- Microsoft Defender for Cloud
+-- 3 main components [CSPM, DevSecOps, CWPP]
+-- Security Baselines
+-- Vulnerability Management
+-- ASR
+-- XDR
+-- AIR
+-- for Cloud Apps [SSPM, CASB]
+-- for Identity [Honeytoken]
+-- for AI
+
+- Microsoft Defender for Office 365
+
+- Microsoft Purview
+-- Data Loss Prevention [sensitive information]
+-- Retention Policies
+-- Retention Labels
+-- Sensitivity Labels
+-- eDiscovery [case, investigate, track]
+-- Data Life Cycle Management
+-- Privacy Principals [control, transparency, security, strong legal protections, no content-based targeting, benefits to you]
+-- Compliance Manager [compliance score, microsoft-managed controls]
+-- Sensitive Information Types
+-- Insider Risk Management [policy templates, sensitive data leaks, data spillage, confidentiality violations, fraud, insider trading, regulatory compliance, intellictual property]
+
+- Microsoft Priva
+-- Privacy Risk Management
+-- Subject Rights
+
+Additional Resources:
+- https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications
+
+
+
+
+
+

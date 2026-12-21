@@ -1,0 +1,102 @@
+Exam: AB-900
+Certification: Microsoft 365 Certified: Copilot and Agent Administration Fundamentals
+Goal: Demonstrate how to support, secure, and protect an AI-enabled Microsoft 365 environment.
+Title: Microsoft 365 Copilot and Agent Administration Fundamentals
+Certification Overview: https://learn.microsoft.com/en-us/credentials/certifications/copilot-and-agent-administration-fundamentals
+Study Guide: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-900
+Practice Assessment: https://aiskillsnavigator.microsoft.com/en-us/credentials/cert-9522fdc26bbe9d16ecbc494d363fc42759bd208d1d0f865d9eab4df68c13918e
+
+Assessed:
+- Identify the core features and objects of Microsoft 365 services
+- Understand data protection and governance tasks for Microsoft 365 and Copilot
+- Perform basic administrative tasks for Copilot and agents
+
+Micrsoft Responsible AI material:
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/responsible-ai#data-privacy-and-security
+
+Microsoft 365 Copilot material:
+- https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy#how-does-microsoft-365-copilot-use-your-proprietary-organizational-data
+- https://support.microsoft.com/en-us/microsoft-365-copilot/what-s-the-difference-between-microsoft-copilot-free-and-copilot-in-microsoft-365
+- https://learn.microsoft.com/en-us/copilot/plan/secure-govern-copilot-foundational-deployment-guidance
+- https://learn.microsoft.com/en-us/training/modules/design-solutions-secure-microsoft-365/8-summary
+- https://learn.microsoft.com/en-us/copilot/implement/copilot-controls-security-governance#data-security
+- https://learn.microsoft.com/en-us/plugins/cost-considerations#licensing-options-for-microsoft-365-copilot
+- https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-services?view=o365-worldwide
+- https://learn.microsoft.com/en-us/microsoft-365/commerce/services/pay-as-you-go-setup-copilot?view=o365-worldwide#set-up-pay-as-you-go-billing-in-the-copilot-node
+- https://learn.microsoft.com/en-us/copilot/manage/scheduled-prompts-inventory#delete-copilot-scheduled-prompts
+- https://learn.microsoft.com/en-us/copilot/manage/copilot-prompt-gallery
+- https://learn.microsoft.com/en-us/copilot/manage/copilot-tuning-admin-guide
+- https://learn.microsoft.com/en-us/copilot/manage/copilot-search-overview
+- https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/overview
+
+
+Microsoft Copilot Studio material:
+- https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing?tabs=web
+- https://learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+
+Microsoft Agent 365 material:
+- https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-actions
+- https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-registry-overview?view=o365-worldwide#admin-actions-to-manage-agents
+- https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-map?view=o365-worldwide
+
+Microsoft 365 Security material:
+- https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-security-foundations/
+- https://learn.microsoft.com/en-us/training/modules/security-copilot-getting-started/
+- https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/compare-groups?view=o365-worldwide
+
+Microsoft Purview material:
+- https://learn.microsoft.com/en-us/training/modules/describe-purview-data-solutions/1-introduction
+- https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about
+- https://learn.microsoft.com/en-us/purview/dlp-configure-endpoint-settings#advanced-classification-scanning-and-protection
+- https://learn.microsoft.com/en-us/purview/sit-learn-about-exact-data-match-based-sits
+- https://learn.microsoft.com/en-us/purview/trainable-classifiers-learn-about
+- https://learn.microsoft.com/en-us/purview/insider-risk-management-solution-overview
+- https://learn.microsoft.com/en-us/training/modules/purview-explore-insider-risk-management/insider-risk-management-overview
+- https://learn.microsoft.com/en-us/purview/data-classification-content-explorer
+- https://learn.microsoft.com/en-us/purview/sensitivity-labels
+- https://learn.microsoft.com/en-us/purview/edisc
+- https://learn.microsoft.com/en-us/purview/communication-compliance
+- https://learn.microsoft.com/en-us/purview/communication-compliance-copilot
+- https://learn.microsoft.com/en-us/purview/manage-data-governance#microsoft-purview-data-lifecycle-management
+- https://learn.microsoft.com/en-us/purview/encryption-sensitivity-labels
+- https://learn.microsoft.com/en-us/purview/sensitivity-labels-teams-groups-sites
+- https://learn.microsoft.com/en-us/graph/security-datasecurityandgovernance-overview#key-policies-in-microsoft-purview
+- https://learn.microsoft.com/en-us/training/modules/purview-review-analyze-data-classification/monitor-review-actions
+- https://learn.microsoft.com/en-us/purview/ai-m365-copilot#capabilities-supported
+- https://learn.microsoft.com/en-us/training/modules/purview-review-analyze-data-classification/summary
+- https://learn.microsoft.com/en-us/purview/data-classification-data-explorer
+- https://learn.microsoft.com/en-us/training/modules/purview-audit-search-investigate/audit-overview
+
+Microsoft 365 Licensing material:
+- https://learn.microsoft.com/en-us/training/modules/create-configure-manage-identities/8-manage-licenses
+
+Microsoft SharePoint Online material:
+- https://learn.microsoft.com/en-us/sharepoint/advanced-management
+- https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-prerequisites
+- https://learn.microsoft.com/en-us/sharepoint/sharepoint-advanced-management-features-copilot-license
+- https://learn.microsoft.com/en-us/sharepoint/content-governance-agent
+- https://learn.microsoft.com/en-us/sharepoint/agentic-users-governance-restrict-share-to-set-users
+- https://learn.microsoft.com/en-us/training/modules/manage-sharepoint-online-use-windows-powershell/3-manage-sharepoint-online-users-groups
+
+Microsoft Entra ID material:
+- https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal
+- https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on
+- https://learn.microsoft.com/en-us/training/modules/manage-application-access-microsoft-entra-id/10-summary
+- https://learn.microsoft.com/en-us/training/modules/explore-identity-azure-active-directory/13-discuss-authorization
+- https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access#create-conditional-access-policies
+- https://learn.microsoft.com/en-us/training/modules/introduction-to-entra-id-2026/8-identity-secure-score
+- https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-deployment-plan
+
+Microsoft Defender material:
+- https://learn.microsoft.com/en-us/defender-xdr/incidents-overview
+- https://learn.microsoft.com/en-us/training/modules/describe-threat-protection-with-microsoft-365-defender/2-describe-services
+- https://learn.microsoft.com/en-us/training/modules/mitigate-incidents-microsoft-365-defender/1-introduction
+
+Zero Trust material:
+- https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview
+- https://learn.microsoft.com/en-us/training/modules/purview-protect-sensitive-data/protect-data-zero-trust-world
+- https://learn.microsoft.com/en-us/training/modules/explore-identity-azure-active-directory/3-explore-zero-trust-identity
+- https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-identity-device-access-policies-overview
+
+Additional Resources:
+- https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications
