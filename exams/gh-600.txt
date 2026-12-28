@@ -499,6 +499,7 @@ This can be implemented by:
 Requiring pull request review
 Assigning reviewers automatically
 Using workflow steps to notify maintainers
+
 Escalation ensures that critical decisions are always handled by humans.
 
 Traceability and accountability
@@ -509,6 +510,7 @@ GitHub provides this through:
 Workflow logs
 Commit history
 Pull request discussions
+
 To improve traceability:
 
 Use clear commit messages
@@ -591,3 +593,4 @@ Dig deeper resources:
 - https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/use-the-github-mcp-server
 - https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-registry
 - https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-mcp-usage/configure-mcp-server-access
+- https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
